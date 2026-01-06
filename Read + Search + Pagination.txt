@@ -1,0 +1,33 @@
+<?php
+include("../config/db.php");
+
+$search = $_GET['search'] ?? '';
+$page = $_GET['page'] ?? 1;
+$limit = 5;
+$offset = ($page - 1) * $limit;
+
+$result = mysqli_query($conn,
+    "SELECT * FROM products 
+     WHERE name LIKE '%$search%' 
+     LIMIT $limit OFFSET $offset");
+?>
+
+<form>
+    <input type="text" name="search" placeholder="Search">
+    <button>Search</button>
+</form>
+
+<table border="1">
+<?php while ($row = mysqli_fetch_assoc($result)) { ?>
+<tr>
+    <td><?= $row['name'] ?></td>
+    <td><?= $row['price'] ?></td>
+    <td>
+        <a href="edit.php?id=<?= $row['id'] ?>">Edit</a>
+        <a href="delete.php?id=<?= $row['id'] ?>">Delete</a>
+    </td>
+</tr>
+<?php } ?>
+</table>
+
+<a href="?page=<?= $page+1 ?>">Next</a>
